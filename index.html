@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Santuca · Inventario</title>
+<meta name="theme-color" content="#25527B">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Santuca">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  html, body { margin: 0; height: 100%; background: #25527B; }
+  iframe { border: 0; display: block; width: 100%; height: 100vh; height: 100dvh; background: #fff; }
+  #cargando {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 18px;
+    background: #25527B; color: #fff; font: 15px system-ui, sans-serif;
+    transition: opacity .3s;
+  }
+  #cargando img { width: 190px; height: auto; }
+  #cargando a { color: #fff; opacity: .8; display: none; }
+</style>
+</head>
+<body>
+<div id="cargando">
+  <img src="icon-512.png" alt="La Santuca" style="border-radius:32px">
+  <span>Cargando inventario…</span>
+  <a id="abrir" href="https://script.google.com/macros/s/AKfycby4HPkmaWQugHYpCZs4nW2FG9wLyOn2-CHlqnxBC34UeCxY1TXP5AvNZhJdoNBoU2eQ/exec">¿No carga? Toca aquí para abrirla</a>
+</div>
+<iframe id="app" title="La Santuca · Inventario"
+  src="https://script.google.com/macros/s/AKfycby4HPkmaWQugHYpCZs4nW2FG9wLyOn2-CHlqnxBC34UeCxY1TXP5AvNZhJdoNBoU2eQ/exec"
+  allow="camera; clipboard-read; clipboard-write; fullscreen"></iframe>
+<script>
+  var c = document.getElementById('cargando');
+  document.getElementById('app').addEventListener('load', function () {
+    c.style.opacity = 0; setTimeout(function () { c.style.display = 'none'; }, 300);
+  });
+  // Si tarda mucho, ofrecer abrirla directamente
+  setTimeout(function () { document.getElementById('abrir').style.display = 'block'; }, 8000);
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+</script>
+</body>
+</html>
